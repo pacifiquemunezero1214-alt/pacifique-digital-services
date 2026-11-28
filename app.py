@@ -130,6 +130,83 @@ class User(UserMixin, db.Model):
         return check_password_hash(self.password_hash, password)
 
 
+
+# =========================================================
+# MARKETPLACE MODELS
+# =========================================================
+
+class MarketplaceListing(db.Model):
+    __tablename__ = "marketplace_listing"
+    id = db.Column(db.Integer, primary_key=True)
+    seller_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    title = db.Column(db.String(160), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    category = db.Column(db.String(60), nullable=False, index=True)
+    listing_type = db.Column(db.String(20), nullable=False, index=True)  # Sale / Rent
+    price = db.Column(db.Float, nullable=False)
+    location = db.Column(db.String(160), nullable=False, index=True)
+    condition = db.Column(db.String(30), nullable=False, default="Used")
+    status = db.Column(db.String(30), nullable=False, default="Pending", index=True)
+    image_data = db.Column(db.LargeBinary, nullable=True)
+    image_mimetype = db.Column(db.String(40), nullable=True, default="image/webp")
+    image_filename = db.Column(db.String(255), nullable=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    seller = db.relationship("User", foreign_keys=[seller_id])
+
+
+class MarketplaceInquiry(db.Model):
+    __tablename__ = "marketplace_inquiry"
+    id = db.Column(db.Integer, primary_key=True)
+    listing_id = db.Column(db.Integer, db.ForeignKey("marketplace_listing.id"), nullable=False, index=True)
+    buyer_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    message = db.Column(db.Text, nullable=False)
+    status = db.Column(db.String(20), nullable=False, default="Open")
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    listing = db.relationship("MarketplaceListing", backref=db.backref("inquiries", lazy=True))
+    buyer = db.relationship("User", foreign_keys=[buyer_id])
+
+
+class MarketplaceFavorite(db.Model):
+    __tablename__ = "marketplace_favorite"
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    listing_id = db.Column(db.Integer, db.ForeignKey("marketplace_listing.id"), nullable=False, index=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    __table_args__ = (db.UniqueConstraint("user_id", "listing_id", name="uq_market_favorite"),)
+    listing = db.relationship("MarketplaceListing")
+
+
+class MarketplaceTransaction(db.Model):
+    __tablename__ = "marketplace_transaction"
+    id = db.Column(db.Integer, primary_key=True)
+    listing_id = db.Column(db.Integer, db.ForeignKey("marketplace_listing.id"), nullable=False, index=True)
+    seller_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    buyer_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    inquiry_id = db.Column(db.Integer, db.ForeignKey("marketplace_inquiry.id"), nullable=True)
+    transaction_type = db.Column(db.String(20), nullable=False)
+    amount = db.Column(db.Float, nullable=False)
+    commission_rate = db.Column(db.Float, nullable=False, default=3.0)
+    commission_amount = db.Column(db.Float, nullable=False)
+    status = db.Column(db.String(30), nullable=False, default="Seller Confirmed")
+    confirmed_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    listing = db.relationship("MarketplaceListing")
+    seller = db.relationship("User", foreign_keys=[seller_id])
+    buyer = db.relationship("User", foreign_keys=[buyer_id])
+
+
+class MarketplaceCommission(db.Model):
+    __tablename__ = "marketplace_commission"
+    id = db.Column(db.Integer, primary_key=True)
+    transaction_id = db.Column(db.Integer, db.ForeignKey("marketplace_transaction.id"), nullable=False, unique=True)
+    seller_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False, index=True)
+    amount = db.Column(db.Float, nullable=False)
+    status = db.Column(db.String(20), nullable=False, default="Due", index=True)
+    paid_at = db.Column(db.DateTime, nullable=True)
+    marked_paid_by = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
+    transaction = db.relationship("MarketplaceTransaction")
+    seller = db.relationship("User", foreign_keys=[seller_id])
+
+
 class Service(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     owner_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=True)
@@ -4177,6 +4254,203 @@ def update_job_application_status(application_id):
     return redirect(
         url_for("job_applications", job_id=job.id)
     )
+
+
+
+# =========================================================
+# MARKETPLACE ROUTES
+# =========================================================
+
+MARKETPLACE_CATEGORIES = ["Phones & Electronics", "Vehicles", "Houses & Rooms", "Land", "Home & Furniture", "Fashion", "Equipment", "Other"]
+
+def _market_listing_or_404(listing_id):
+    return MarketplaceListing.query.get_or_404(listing_id)
+
+def _market_image(file_storage):
+    if not file_storage or not file_storage.filename:
+        return None, None, None
+    try:
+        from PIL import Image, ImageOps
+        raw = file_storage.read()
+        if not raw or len(raw) > 8 * 1024 * 1024:
+            raise ValueError("Image must be smaller than 8 MB.")
+        image = Image.open(io.BytesIO(raw))
+        image.verify()
+        image = Image.open(io.BytesIO(raw))
+        if image.format not in ("JPEG", "PNG", "WEBP"):
+            raise ValueError("Upload a JPG, PNG or WEBP image.")
+        image = ImageOps.exif_transpose(image).convert("RGB")
+        image.thumbnail((1400, 1400))
+        output = io.BytesIO()
+        image.save(output, format="WEBP", quality=84, method=6)
+        return output.getvalue(), "image/webp", secure_filename(file_storage.filename)[:255]
+    except Exception as exc:
+        if isinstance(exc, ValueError):
+            raise
+        raise ValueError("The image could not be processed. Upload a valid JPG, PNG or WEBP.")
+
+@app.route("/marketplace")
+@login_required
+def marketplace():
+    query = MarketplaceListing.query.filter_by(status="Approved")
+    search = request.args.get("q", "").strip()[:100]
+    category = request.args.get("category", "").strip()
+    listing_type = request.args.get("type", "").strip()
+    location = request.args.get("location", "").strip()[:100]
+    if search:
+        query = query.filter(or_(MarketplaceListing.title.ilike(f"%{search}%"), MarketplaceListing.description.ilike(f"%{search}%")))
+    if category in MARKETPLACE_CATEGORIES:
+        query = query.filter_by(category=category)
+    if listing_type in ("Sale", "Rent"):
+        query = query.filter_by(listing_type=listing_type)
+    if location:
+        query = query.filter(MarketplaceListing.location.ilike(f"%{location}%"))
+    listings = query.order_by(MarketplaceListing.created_at.desc()).all()
+    favorite_ids = {x.listing_id for x in MarketplaceFavorite.query.filter_by(user_id=current_user.id).all()}
+    return render_template("marketplace.html", listings=listings, categories=MARKETPLACE_CATEGORIES, favorite_ids=favorite_ids, search=search, category=category, listing_type=listing_type, location=location)
+
+@app.route("/marketplace/post", methods=["GET", "POST"])
+@login_required
+def marketplace_post():
+    if request.method == "POST":
+        title = request.form.get("title", "").strip()[:160]
+        description = request.form.get("description", "").strip()
+        category = request.form.get("category", "").strip()
+        listing_type = request.form.get("listing_type", "").strip()
+        location = request.form.get("location", "").strip()[:160]
+        condition = request.form.get("condition", "Used").strip()
+        try:
+            price = float(request.form.get("price", "0"))
+        except (TypeError, ValueError):
+            price = 0
+        if not title or not description or not location or category not in MARKETPLACE_CATEGORIES or listing_type not in ("Sale", "Rent") or condition not in ("New", "Used", "Refurbished") or price <= 0:
+            flash("Please complete all fields with a valid price.", "error")
+            return render_template("marketplace_post.html", categories=MARKETPLACE_CATEGORIES)
+        try:
+            image_data, image_mimetype, image_filename = _market_image(request.files.get("photo"))
+        except ValueError as exc:
+            flash(str(exc), "error")
+            return render_template("marketplace_post.html", categories=MARKETPLACE_CATEGORIES)
+        listing = MarketplaceListing(seller_id=current_user.id, title=title, description=description, category=category, listing_type=listing_type, price=price, location=location, condition=condition, image_data=image_data, image_mimetype=image_mimetype, image_filename=image_filename, status="Pending")
+        db.session.add(listing)
+        db.session.commit()
+        flash("Your listing was submitted for admin approval.", "success")
+        return redirect(url_for("marketplace_my_listings"))
+    return render_template("marketplace_post.html", categories=MARKETPLACE_CATEGORIES)
+
+@app.route("/marketplace/image/<int:listing_id>")
+def marketplace_image(listing_id):
+    listing = _market_listing_or_404(listing_id)
+    if listing.status != "Approved" and (not current_user.is_authenticated or (current_user.id != listing.seller_id and not is_manager())):
+        abort(404)
+    if not listing.image_data:
+        abort(404)
+    return Response(listing.image_data, mimetype=listing.image_mimetype or "image/webp", headers={"Cache-Control": "public, max-age=3600" if listing.status == "Approved" else "private, no-store"})
+
+@app.route("/marketplace/listing/<int:listing_id>", methods=["GET", "POST"])
+@login_required
+def marketplace_detail(listing_id):
+    listing = _market_listing_or_404(listing_id)
+    if listing.status != "Approved" and listing.seller_id != current_user.id and not is_manager():
+        abort(404)
+    if request.method == "POST":
+        if listing.seller_id == current_user.id:
+            abort(403)
+        message = request.form.get("message", "").strip()[:2000]
+        if not message:
+            flash("Write a message before sending.", "error")
+        else:
+            db.session.add(MarketplaceInquiry(listing_id=listing.id, buyer_id=current_user.id, message=message))
+            db.session.commit()
+            flash("Your inquiry was sent to the seller. Their phone number remains private.", "success")
+        return redirect(url_for("marketplace_detail", listing_id=listing.id))
+    inquiries = MarketplaceInquiry.query.filter_by(listing_id=listing.id).order_by(MarketplaceInquiry.created_at.desc()).all() if listing.seller_id == current_user.id or is_manager() else []
+    return render_template("marketplace_detail.html", listing=listing, inquiries=inquiries)
+
+@app.route("/marketplace/favorite/<int:listing_id>", methods=["POST"])
+@login_required
+def marketplace_favorite(listing_id):
+    listing = _market_listing_or_404(listing_id)
+    if listing.status != "Approved": abort(404)
+    existing = MarketplaceFavorite.query.filter_by(user_id=current_user.id, listing_id=listing.id).first()
+    if existing: db.session.delete(existing)
+    else: db.session.add(MarketplaceFavorite(user_id=current_user.id, listing_id=listing.id))
+    db.session.commit()
+    return redirect(request.referrer or url_for("marketplace"))
+
+@app.route("/marketplace/my-listings")
+@login_required
+def marketplace_my_listings():
+    listings = MarketplaceListing.query.filter_by(seller_id=current_user.id).order_by(MarketplaceListing.created_at.desc()).all()
+    return render_template("marketplace_my_listings.html", listings=listings)
+
+@app.route("/marketplace/my-activity")
+@login_required
+def marketplace_my_activity():
+    purchases = MarketplaceTransaction.query.filter_by(buyer_id=current_user.id).order_by(MarketplaceTransaction.confirmed_at.desc()).all()
+    rentals = [x for x in purchases if x.transaction_type == "Rent"]
+    inquiries = MarketplaceInquiry.query.filter_by(buyer_id=current_user.id).order_by(MarketplaceInquiry.created_at.desc()).all()
+    favorites = MarketplaceFavorite.query.filter_by(user_id=current_user.id).all()
+    return render_template("marketplace_my_activity.html", purchases=purchases, rentals=rentals, inquiries=inquiries, favorites=favorites)
+
+@app.route("/marketplace/inquiry/<int:inquiry_id>/confirm", methods=["POST"])
+@login_required
+def marketplace_confirm_inquiry(inquiry_id):
+    inquiry = MarketplaceInquiry.query.get_or_404(inquiry_id)
+    listing = inquiry.listing
+    if current_user.id != listing.seller_id and not is_manager(): abort(403)
+    if inquiry.status != "Open" or listing.status != "Approved":
+        flash("This inquiry cannot be confirmed.", "error")
+        return redirect(url_for("marketplace_detail", listing_id=listing.id))
+    amount = request.form.get("amount", "")
+    try: amount = float(amount)
+    except (TypeError, ValueError): amount = listing.price
+    if amount <= 0: abort(400)
+    commission = round(amount * 0.03, 2)
+    transaction = MarketplaceTransaction(listing_id=listing.id, seller_id=listing.seller_id, buyer_id=inquiry.buyer_id, inquiry_id=inquiry.id, transaction_type=listing.listing_type, amount=amount, commission_rate=3.0, commission_amount=commission, status="Seller Confirmed")
+    db.session.add(transaction)
+    db.session.flush()
+    db.session.add(MarketplaceCommission(transaction_id=transaction.id, seller_id=listing.seller_id, amount=commission, status="Due"))
+    inquiry.status = "Confirmed"
+    listing.status = "Sold" if listing.listing_type == "Sale" else "Rented"
+    db.session.commit()
+    flash("Transaction recorded. Seller confirmation is recorded; buyer paid the seller directly. Commission is marked Due, not Paid.", "success")
+    return redirect(url_for("marketplace_my_listings"))
+
+@app.route("/manager/marketplace")
+@login_required
+@manager_required
+def manager_marketplace():
+    listings = MarketplaceListing.query.order_by(MarketplaceListing.created_at.desc()).all()
+    transactions = MarketplaceTransaction.query.order_by(MarketplaceTransaction.confirmed_at.desc()).all()
+    commissions = MarketplaceCommission.query.order_by(MarketplaceCommission.id.desc()).all()
+    total_value = sum(x.amount for x in transactions)
+    due_total = sum(x.amount for x in commissions if x.status == "Due")
+    return render_template("manager_marketplace.html", listings=listings, transactions=transactions, commissions=commissions, total_value=total_value, due_total=due_total)
+
+@app.route("/manager/marketplace/listing/<int:listing_id>/<action>", methods=["POST"])
+@login_required
+@manager_required
+def manager_marketplace_listing_action(listing_id, action):
+    listing = _market_listing_or_404(listing_id)
+    if action == "approve": listing.status = "Approved"
+    elif action == "reject": listing.status = "Rejected"
+    else: abort(400)
+    db.session.commit()
+    flash("Listing updated.", "success")
+    return redirect(url_for("manager_marketplace"))
+
+@app.route("/manager/marketplace/commission/<int:commission_id>/paid", methods=["POST"])
+@login_required
+@manager_required
+def manager_marketplace_commission_paid(commission_id):
+    commission = MarketplaceCommission.query.get_or_404(commission_id)
+    commission.status = "Paid"
+    commission.paid_at = datetime.utcnow()
+    commission.marked_paid_by = current_user.id
+    db.session.commit()
+    flash("Commission marked as paid. Confirm this only after receiving the money.", "success")
+    return redirect(url_for("manager_marketplace"))
 
 
 # =========================================================

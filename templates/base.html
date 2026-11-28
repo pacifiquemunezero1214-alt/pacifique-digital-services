@@ -565,6 +565,10 @@
     <span class="nav-icon">📚</span> Manage Learning Materials
 </a>
 
+<a class="{% if request.endpoint in ['manager_marketplace', 'manager_marketplace_listing_action', 'manager_marketplace_commission_paid'] %}active{% endif %}" href="{{ url_for('manager_marketplace') }}">
+    <span class="nav-icon">🛍️</span> Manage Marketplace
+</a>
+
             {% else %}
 
                 <a class="{% if request.endpoint == 'user_dashboard' %}active{% endif %}"
@@ -636,6 +640,16 @@
 <a class="{% if request.endpoint == 'quiz_results' %}active{% endif %}"
    href="{{ url_for('quiz_results') }}">
     <span class="nav-icon">🏆</span> My Quiz Results
+</a>
+
+                <a class="{% if request.endpoint and request.endpoint.startswith('marketplace') %}active{% endif %}" href="{{ url_for('marketplace') }}">
+    <span class="nav-icon">🛍️</span> Marketplace
+</a>
+<a class="{% if request.endpoint in ['marketplace_my_listings', 'marketplace_my_activity'] %}active{% endif %}" href="{{ url_for('marketplace_my_listings') }}">
+    <span class="nav-icon">📦</span> My Marketplace
+</a>
+<a href="{{ url_for('marketplace_my_activity') }}">
+    <span class="nav-icon">📋</span> My Purchases & Inquiries
 </a>
 
                 <a class="{% if request.endpoint == 'contact' %}active{% endif %}"

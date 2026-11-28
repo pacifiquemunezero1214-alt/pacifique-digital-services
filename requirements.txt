@@ -8,3 +8,4 @@ itsdangerous
 gunicorn
 psycopg2-binary
 resend
+Pillow
