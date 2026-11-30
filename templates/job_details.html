@@ -1,7 +1,40 @@
 
 {% extends "base.html" %}
 
-{% block title %}Job Details | Pacifique Digital Services{% endblock %}
+{% block title %}{{ job.title }} at {{ job.company_name }} | Pacifique Digital Services{% endblock %}
+
+{% block head %}
+<meta name="description" content="{{ (job.description | striptags | truncate(155, True, '...')) | e }}">
+<meta name="robots" content="{{ 'index, follow' if job.status == 'Open' else 'noindex, follow' }}">
+<link rel="canonical" href="{{ url_for('job_details', job_id=job.id, _external=True, _scheme='https') }}">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ job.title | e }} at {{ job.company_name | e }}">
+<meta property="og:description" content="{{ (job.description | striptags | truncate(155, True, '...')) | e }}">
+<meta property="og:url" content="{{ url_for('job_details', job_id=job.id, _external=True, _scheme='https') }}">
+<meta property="og:site_name" content="Pacifique Digital Services">
+
+{% if job.status == "Open" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": {{ job.title | tojson }},
+  "description": {{ job.description | striptags | tojson }},
+  "datePosted": {{ job.created_at.strftime('%Y-%m-%d') | tojson if job.created_at else "null" }},
+  "employmentType": {{ job.employment_type | replace('-', '_') | upper | tojson }},
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": {{ job.company_name | tojson }}
+  }
+  {% if job.application_deadline %},
+  "validThrough": {{ job.application_deadline.strftime('%Y-%m-%d') | tojson }}
+  {% endif %}
+}
+</script>
+{% endif %}
+
+{% endblock %}
 
 {% block content %}
 <style>

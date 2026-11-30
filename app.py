@@ -2190,6 +2190,7 @@ def sitemap():
         ("about", "monthly", "0.8"),
         ("contact", "monthly", "0.8"),
         ("privacy_policy", "yearly", "0.3"),
+        ("job_connect", "daily", "0.9"),
     ]
 
     xml = [
@@ -2210,7 +2211,6 @@ def sitemap():
     xml.append("</urlset>")
 
     return Response("\n".join(xml), mimetype="application/xml")
-
 # =========================================================
 # PUBLIC CONTACT US
 # =========================================================
