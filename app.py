@@ -2167,11 +2167,15 @@ def review_quiz_attempt(attempt_id):
 # =========================================================
 @app.route("/robots.txt")
 def robots_txt():
-    return send_from_directory(
-        app.static_folder,
-        "robots.txt",
-        mimetype="text/plain"
-    )
+    content = """User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://pacifique-digital-services.onrender.com/sitemap.xml
+"""
+    return Response(content, mimetype="text/plain")
 @app.route("/ads.txt")
 def ads_txt():
     return send_from_directory(
@@ -2208,10 +2212,26 @@ def sitemap():
         xml.append(f"<priority>{priority}</priority>")
         xml.append("</url>")
 
+       # Add all publicly available job detail pages
+    open_jobs = JobListing.query.filter_by(status="Open").all()
+
+    for job in open_jobs:
+        job_url = url_for(
+            "job_details",
+            job_id=job.id,
+            _external=True
+        )
+        job_url = job_url.replace("http://", "https://", 1)
+
+        xml.append("<url>")
+        xml.append(f"<loc>{job_url}</loc>")
+        xml.append("<changefreq>daily</changefreq>")
+        xml.append("<priority>0.7</priority>")
+        xml.append("</url>")
+
     xml.append("</urlset>")
 
-    return Response("\n".join(xml), mimetype="application/xml")
-# =========================================================
+    return Response("\n".join(xml), mimetype="application/xml")# =========================================================
 # PUBLIC CONTACT US
 # =========================================================
 
