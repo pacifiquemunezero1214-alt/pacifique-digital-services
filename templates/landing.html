@@ -958,6 +958,101 @@
             }
         }
 
+
+        /* CLICKABLE DEVELOPER PHOTO */
+
+        .developer-photo-trigger {
+            display: block;
+            flex-shrink: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: zoom-in;
+            border-radius: 50%;
+        }
+
+        .developer-photo-trigger:focus-visible {
+            outline: 3px solid #7dd3fc;
+            outline-offset: 5px;
+        }
+
+        .developer-profile-photo {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .developer-photo-trigger:hover .developer-profile-photo {
+            transform: scale(1.06);
+            box-shadow: 0 0 28px rgba(56,189,248,.55);
+        }
+
+        /* FULL-SCREEN PHOTO LIGHTBOX */
+
+        .developer-photo-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 55px 20px 25px;
+            border: 0;
+            background: rgba(2, 8, 23, .96);
+            color: white;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .developer-photo-lightbox[open] {
+            display: flex;
+        }
+
+        .developer-photo-lightbox::backdrop {
+            background: rgba(2, 8, 23, .96);
+        }
+
+        .developer-photo-lightbox img {
+            display: block;
+            max-width: min(95vw, 1100px);
+            max-height: 88vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 80px rgba(0,0,0,.6);
+        }
+
+        .developer-photo-lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            background: rgba(255,255,255,.12);
+            color: white;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .developer-photo-lightbox-close:hover {
+            background: #0ea5e9;
+        }
+
+        @media (max-width: 600px) {
+            .developer-photo-lightbox {
+                padding: 55px 10px 15px;
+            }
+
+            .developer-photo-lightbox img {
+                max-width: 96vw;
+                max-height: 85vh;
+            }
+        }
+
     </style>
 </head>
 
@@ -1027,12 +1122,12 @@
 
             <!-- DEVELOPER PROFILE -->
             <div class="developer-profile-card">
-                <img
+                <button type="button" class="developer-photo-trigger" aria-label="View Pacifique MUNEZERO photo in full size"><img
                     src="{{ url_for('static', filename='images/developer-pacifique.png') }}"
                     alt="Pacifique MUNEZERO, Software Developer"
                     class="developer-profile-photo"
                     decoding="async"
-                >
+                ></button>
 
                 <div class="developer-profile-info">
                     <span class="developer-profile-label">
@@ -1056,6 +1151,22 @@
 
 
 
+
+
+                <!-- FULL-SIZE DEVELOPER PHOTO -->
+                <dialog class="developer-photo-lightbox"
+                        id="developer-photo-lightbox"
+                        aria-label="Full-size developer photo">
+
+                    <button type="button"
+                            class="developer-photo-lightbox-close"
+                            aria-label="Close photo">&times;</button>
+
+                    <img
+                        src="{{ url_for('static', filename='images/developer-pacifique.png') }}"
+                        alt="Pacifique MUNEZERO - Full-size portrait"
+                    >
+                </dialog>
 
                 <div class="phone-glow"></div>
                 <div class="phone-orbit"></div>
@@ -1342,6 +1453,33 @@
 </footer>
 <!-- PACIFIQUE DIGITAL SERVICES AI ASSISTANT -->
 <script src="https://cdn.jotfor.ms/agent/embedjs/019f79d17918700086493b0f4abd1717a658/embed.js"></script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const trigger = document.querySelector(".developer-photo-trigger");
+    const lightbox = document.getElementById("developer-photo-lightbox");
+    const closeButton = document.querySelector(".developer-photo-lightbox-close");
+
+    if (!trigger || !lightbox || !closeButton) return;
+
+    trigger.addEventListener("click", function () {
+        if (typeof lightbox.showModal === "function") {
+            lightbox.showModal();
+        }
+    });
+
+    closeButton.addEventListener("click", function () {
+        lightbox.close();
+    });
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            lightbox.close();
+        }
+    });
+});
+</script>
 
 </body>
 </html>
