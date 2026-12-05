@@ -8,18 +8,24 @@
 
     <div class="mb-4">
         <h2>📢 Manage Announcements</h2>
-        <p class="text-muted">Create and publish announcements for all users.</p>
+        <p class="text-muted">
+            Create and publish announcements for all users.
+        </p>
     </div>
 
+    <!-- CREATE ANNOUNCEMENT -->
     <div class="card shadow-sm mb-4">
         <div class="card-body">
+
             <h4 class="mb-3">Create New Announcement</h4>
 
-            <form method="POST"
-                  enctype="multipart/form-data">
+            <form method="POST" enctype="multipart/form-data">
 
                 <div class="mb-3">
-                    <label class="form-label">Announcement Title</label>
+                    <label class="form-label">
+                        Announcement Title
+                    </label>
+
                     <input type="text"
                            name="title"
                            class="form-control"
@@ -30,6 +36,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Message</label>
+
                     <textarea name="message"
                               class="form-control"
                               rows="5"
@@ -37,32 +44,78 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Attach Document (Optional)</label>
+                    <label class="form-label">
+                        Attach Document (Optional)
+                    </label>
+
                     <input type="file"
                            name="file"
                            class="form-control"
                            accept=".pdf,.doc,.docx,.txt">
+
                     <small class="text-muted">
-                        PDF, DOC, DOCX or TXT. Maximum size: 10 MB.
+                        PDF, DOC, DOCX or TXT.
+                        Maximum size: 10 MB.
+                    </small>
+                </div>
+
+                <hr>
+
+                <!-- EMAIL BROADCAST OPTION -->
+                <div class="alert alert-info">
+                    <div class="form-check">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="send_email_to_all"
+                               value="yes"
+                               id="sendEmailToAll">
+
+                        <label class="form-check-label fw-bold"
+                               for="sendEmailToAll">
+
+                            📧 Send email to all registered users
+
+                        </label>
+                    </div>
+
+                    <small class="d-block mt-2">
+                        When enabled, this announcement will also be
+                        emailed individually to users with valid email
+                        addresses.
+                    </small>
+
+                    <small class="d-block mt-1 text-muted">
+                        Users can still read the full announcement
+                        and download attached documents on the platform.
                     </small>
                 </div>
 
                 <button type="submit" class="btn btn-primary">
                     📢 Publish Announcement
                 </button>
+
             </form>
+
         </div>
     </div>
 
+
+    <!-- PUBLISHED ANNOUNCEMENTS -->
     <div class="card shadow-sm">
         <div class="card-body">
+
             <h4 class="mb-3">Published Announcements</h4>
 
             {% for item in announcements %}
+
                 <div class="border rounded p-3 mb-3">
+
                     <h5>{{ item.title }}</h5>
 
-                    <p>{{ item.message }}</p>
+                    <p style="white-space: pre-line;">
+                        {{ item.message }}
+                    </p>
 
                     {% if item.original_filename %}
                         <p>
@@ -74,10 +127,17 @@
                         Published:
                         {{ item.created_at.strftime('%d %b %Y, %H:%M') }}
                     </small>
+
                 </div>
+
             {% else %}
-                <p class="text-muted">No announcements published yet.</p>
+
+                <p class="text-muted">
+                    No announcements published yet.
+                </p>
+
             {% endfor %}
+
         </div>
     </div>
 

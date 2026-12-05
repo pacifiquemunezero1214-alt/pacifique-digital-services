@@ -1201,6 +1201,51 @@ def send_password_reset_email(user, reset_url):
         )
         return False
 
+
+def send_announcement_email(recipient_email, title, message, announcement_url):
+    api_key = os.getenv("RESEND_API_KEY")
+    sender = os.getenv(
+        "RESEND_FROM_EMAIL",
+        "onboarding@resend.dev"
+    )
+
+    if not api_key:
+        app.logger.error(
+            "RESEND_API_KEY is missing. Announcement email not sent."
+        )
+        return False
+
+    try:
+        import resend
+
+        resend.api_key = api_key
+
+        params = {
+            "from": sender,
+            "to": [recipient_email],
+            "subject": title,
+            "text": (
+                "Hello,\n\n"
+                "You have received a new announcement from "
+                "Pacifique Digital Services.\n\n"
+                f"{title}\n\n"
+                f"{message}\n\n"
+                "Read the announcement on our platform:\n"
+                f"{announcement_url}\n\n"
+                "Thank you,\n"
+                "Pacifique Digital Services"
+            )
+        }
+
+        resend.Emails.send(params)
+        return True
+
+    except Exception:
+        app.logger.exception(
+            "Could not send announcement email to %s.",
+            recipient_email
+        )
+        return False
 # ==========================================================
 # LEARNING CENTER - MANAGER AND USER ROUTES
 # ==========================================================
@@ -1360,6 +1405,7 @@ ALLOWED_ANNOUNCEMENT_EXTENSIONS = {
 MAX_ANNOUNCEMENT_FILE_SIZE = 10 * 1024 * 1024
 
 
+
 @app.route("/manager/announcements", methods=["GET", "POST"])
 @login_required
 @manager_required
@@ -1370,8 +1416,20 @@ def manager_announcements():
         message = request.form.get("message", "").strip()
         uploaded_file = request.files.get("file")
 
+        send_email_to_all = (
+            request.form.get("send_email_to_all") == "yes"
+        )
+
         if not title:
             flash("Please enter an announcement title.", "danger")
+            return redirect(url_for("manager_announcements"))
+
+        # Check email configuration before publishing
+        if send_email_to_all and not os.getenv("RESEND_API_KEY"):
+            flash(
+                "Email sending is not configured. Please configure RESEND_API_KEY.",
+                "danger"
+            )
             return redirect(url_for("manager_announcements"))
 
         file_data = None
@@ -1388,7 +1446,10 @@ def manager_announcements():
             )
 
             if extension not in ALLOWED_ANNOUNCEMENT_EXTENSIONS:
-                flash("Only PDF, DOC, DOCX and TXT files are allowed.", "danger")
+                flash(
+                    "Only PDF, DOC, DOCX and TXT files are allowed.",
+                    "danger"
+                )
                 return redirect(url_for("manager_announcements"))
 
             file_data = uploaded_file.read()
@@ -1398,7 +1459,10 @@ def manager_announcements():
                 return redirect(url_for("manager_announcements"))
 
             if len(file_data) > MAX_ANNOUNCEMENT_FILE_SIZE:
-                flash("The announcement file must not exceed 10 MB.", "danger")
+                flash(
+                    "The announcement file must not exceed 10 MB.",
+                    "danger"
+                )
                 return redirect(url_for("manager_announcements"))
 
             mimetype = (
@@ -1410,7 +1474,10 @@ def manager_announcements():
             file_size = len(file_data)
 
         if not message and not file_data:
-            flash("Enter a message or attach a document.", "danger")
+            flash(
+                "Enter a message or attach a document.",
+                "danger"
+            )
             return redirect(url_for("manager_announcements"))
 
         announcement = Announcement(
@@ -1427,12 +1494,56 @@ def manager_announcements():
         try:
             db.session.add(announcement)
             db.session.commit()
-            flash("Announcement published successfully.", "success")
 
         except Exception:
             db.session.rollback()
             app.logger.exception("Announcement publishing failed.")
             flash("Could not publish announcement.", "danger")
+            return redirect(url_for("manager_announcements"))
+
+        if send_email_to_all:
+            users = User.query.all()
+
+            sent_count = 0
+            failed_count = 0
+            skipped_count = 0
+
+            announcement_url = url_for(
+                "announcements",
+                _external=True
+            )
+
+            for user in users:
+                recipient_email = (user.email or "").strip()
+
+                if not email_looks_valid(recipient_email):
+                    skipped_count += 1
+                    continue
+
+                success = send_announcement_email(
+                    recipient_email,
+                    title,
+                    message,
+                    announcement_url
+                )
+
+                if success:
+                    sent_count += 1
+                else:
+                    failed_count += 1
+
+            flash(
+                f"Announcement published. Emails sent: {sent_count}. "
+                f"Failed: {failed_count}. "
+                f"Skipped (invalid or missing email): {skipped_count}.",
+                "success"
+            )
+
+        else:
+            flash(
+                "Announcement published successfully.",
+                "success"
+            )
 
         return redirect(url_for("manager_announcements"))
 
@@ -1444,6 +1555,7 @@ def manager_announcements():
         "manager_announcements.html",
         announcements=announcements
     )
+
 
 
 @app.route("/announcements")
