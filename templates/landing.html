@@ -1,45 +1,27 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-<meta name="google-site-verification" content="aVcGm4YCAuoG18LqMBScQY4hHzBRMEaaUsf3WyCd-ng" />
+    <meta name="google-site-verification" content="aVcGm4YCAuoG18LqMBScQY4hHzBRMEaaUsf3WyCd-ng">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07152e">
-
-    <title>Pacifique Digital Services | Web Design, Software & AI Solutions in Rwanda</title>
-
-    <meta name="description"
-          content="Pacifique Digital Services provides website design, software development, AI solutions and business management systems in Rwanda. Turn your ideas into digital solutions.">
-
+    <title>Pacifique Digital Services | Web Design, Software &amp; AI Solutions in Rwanda</title>
+    <meta name="description" content="Pacifique Digital Services provides website design, software development, AI solutions and business management systems in Rwanda. Turn your ideas into digital solutions.">
     <meta name="author" content="Pacifique Digital Services">
     <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://pacifique-digital-services.onrender.com/">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo.svg') }}">
 
-    <link rel="canonical"
-          href="https://pacifique-digital-services.onrender.com/">
-
-    <link rel="icon" type="image/svg+xml"
-          href="{{ url_for('static', filename='images/logo.svg') }}">
-
-    <!-- Open Graph: Facebook, WhatsApp and other platforms -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pacifique Digital Services">
-    <meta property="og:title"
-          content="Pacifique Digital Services | Digital Solutions in Rwanda">
-    <meta property="og:description"
-          content="Website design, software development, AI solutions and business management systems in Rwanda.">
-    <meta property="og:url"
-          content="https://pacifique-digital-services.onrender.com/">
-
-    <!-- Twitter / X -->
+    <meta property="og:title" content="Pacifique Digital Services | Digital Solutions in Rwanda">
+    <meta property="og:description" content="Website design, software development, AI solutions and business management systems in Rwanda.">
+    <meta property="og:url" content="https://pacifique-digital-services.onrender.com/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title"
-          content="Pacifique Digital Services">
-    <meta name="twitter:description"
-          content="Modern websites, software systems and AI-powered digital solutions in Rwanda.">
+    <meta name="twitter:title" content="Pacifique Digital Services">
+    <meta name="twitter:description" content="Modern websites, software systems and AI-powered digital solutions in Rwanda.">
 
-    <!-- Business structured data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -47,10 +29,7 @@
       "name": "Pacifique Digital Services",
       "url": "https://pacifique-digital-services.onrender.com/",
       "description": "Website design, software development, AI solutions and business management systems.",
-      "areaServed": {
-        "@type": "Country",
-        "name": "Rwanda"
-      },
+      "areaServed": {"@type": "Country", "name": "Rwanda"},
       "knowsAbout": [
         "Website Design and Development",
         "Software Development",
@@ -62,17 +41,8 @@
     </script>
 
     <style>
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: Arial, Helvetica, sans-serif;
             background: #07152e;
@@ -80,1115 +50,321 @@
             line-height: 1.6;
             overflow-x: hidden;
         }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            width: min(1150px, 92%);
-            margin: auto;
-        }
+        a { text-decoration: none; color: inherit; }
+        .container { width: min(1150px, 92%); margin: auto; }
 
         /* NAVIGATION */
-
         header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(7, 21, 46, .96);
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(7,21,46,.96);
             border-bottom: 1px solid rgba(255,255,255,.1);
             backdrop-filter: blur(12px);
         }
-
         .navbar {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+            min-height: 76px; display: flex; align-items: center;
+            justify-content: space-between; gap: 20px;
         }
-
-        .brand {
-            font-size: 21px;
-            font-weight: 800;
-            letter-spacing: -.5px;
-        }
-
-        .brand span {
-            color: #38bdf8;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            font-size: 14px;
-            color: #cbd5e1;
-        }
-
-        .nav-links a:hover {
-            color: #38bdf8;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .brand { font-size: 21px; font-weight: 800; letter-spacing: -.5px; }
+        .brand span { color: #38bdf8; }
+        .nav-links { display: flex; align-items: center; gap: 25px; font-size: 14px; color: #cbd5e1; }
+        .nav-links a:hover, .footer-links a:hover { color: #38bdf8; }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
         .btn {
-            display: inline-block;
-            padding: 12px 20px;
-            border-radius: 9px;
-            font-weight: 700;
-            font-size: 14px;
-            transition: .2s ease;
+            display: inline-block; padding: 12px 20px; border-radius: 9px;
+            font-weight: 700; font-size: 14px; transition: .2s ease;
             border: 1px solid transparent;
         }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: linear-gradient(135deg,#0ea5e9,#6366f1); color: white; }
+        .btn-outline { border-color: #38bdf8; color: #7dd3fc; }
 
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #0ea5e9, #6366f1);
-            color: white;
-        }
-
-        .btn-outline {
-            border-color: #38bdf8;
-            color: #7dd3fc;
-        }
-
-        /* HERO SECTION */
-
+        /* HERO */
         .hero {
-            position: relative;
-            padding: 85px 0 90px;
-            overflow: hidden;
+            position: relative; padding: 85px 0 90px; overflow: hidden;
             background:
-                radial-gradient(circle at 80% 20%, rgba(14,165,233,.22), transparent 30%),
-                radial-gradient(circle at 10% 90%, rgba(99,102,241,.2), transparent 30%),
+                radial-gradient(circle at 80% 20%,rgba(14,165,233,.22),transparent 30%),
+                radial-gradient(circle at 10% 90%,rgba(99,102,241,.2),transparent 30%),
                 #07152e;
         }
-
         .hero-layout {
-            display: grid;
-            grid-template-columns: 1.15fr .85fr;
-            align-items: center;
-            gap: 45px;
+            display: grid; grid-template-columns: 1.15fr .85fr;
+            align-items: center; gap: 45px;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 700px;
-        }
-
+        .hero-content { position: relative; z-index: 2; max-width: 700px; }
         .eyebrow {
-            display: inline-block;
-            color: #7dd3fc;
-            background: rgba(14,165,233,.12);
-            border: 1px solid rgba(56,189,248,.25);
-            padding: 8px 14px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 24px;
+            display: inline-block; color: #7dd3fc; background: rgba(14,165,233,.12);
+            border: 1px solid rgba(56,189,248,.25); padding: 8px 14px;
+            border-radius: 30px; font-size: 13px; font-weight: 700; margin-bottom: 24px;
         }
-
-        .hero h1 {
-            font-size: clamp(38px, 5.5vw, 65px);
-            line-height: 1.08;
-            letter-spacing: -2px;
-            margin-bottom: 24px;
-        }
-
+        .hero h1 { font-size: clamp(38px,5.5vw,65px); line-height: 1.08; letter-spacing: -2px; margin-bottom: 24px; }
         .hero h1 span {
-            background: linear-gradient(90deg, #38bdf8, #a78bfa);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            background: linear-gradient(90deg,#38bdf8,#a78bfa);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
+        .hero p { color: #bdcbe0; font-size: 18px; max-width: 650px; margin-bottom: 32px; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; }
 
-        .hero p {
-            color: #bdcbe0;
-            font-size: 18px;
-            max-width: 650px;
-            margin-bottom: 32px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 13px;
-        }
-
-        /* ANIMATED SMARTPHONE */
-
+        /* DEVELOPER PROFILE AND SMARTPHONE SHOWCASE */
         .phone-showcase {
-            min-height: 500px;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            isolation: isolate;
+            min-height: 900px; position: relative; display: flex;
+            flex-direction: column; justify-content: flex-start; align-items: center;
+            gap: 20px; padding-top: 8px; isolation: isolate;
+        }
+        .developer-profile-card {
+            position: relative; z-index: 8; display: flex;
+            flex-direction: column; align-items: stretch; gap: 16px;
+            width: 100%; max-width: 460px; box-sizing: border-box;
+            padding: 18px; overflow: hidden;
+            border: 1px solid rgba(56,189,248,.45); border-radius: 26px;
+            background:
+                radial-gradient(circle at 10% 5%,rgba(14,165,233,.25),transparent 38%),
+                radial-gradient(circle at 95% 90%,rgba(124,58,237,.25),transparent 40%),
+                linear-gradient(145deg,#0f2341,#172554 55%,#111827);
+            box-shadow: 0 25px 60px rgba(0,0,0,.42),0 0 35px rgba(56,189,248,.16),inset 0 1px 0 rgba(255,255,255,.10);
+            backdrop-filter: blur(16px);
+        }
+        .developer-profile-photo {
+            display: block; width: 100%; height: clamp(260px,34vw,390px);
+            max-height: 390px; flex-shrink: 0; box-sizing: border-box;
+            object-fit: contain; object-position: center;
+            border: 2px solid rgba(125,211,252,.65); border-radius: 18px;
+            background:
+                radial-gradient(circle at center,rgba(56,189,248,.18),transparent 65%),
+                linear-gradient(145deg,#172554,#0f172a);
+            box-shadow: 0 12px 32px rgba(0,0,0,.30);
+        }
+        .developer-profile-info { min-width: 0; text-align: center; padding: 4px 5px 8px; }
+        .developer-profile-label {
+            display: inline-block; color: #7dd3fc; font-size: 11px;
+            font-weight: 900; letter-spacing: 2px; margin-bottom: 9px;
+        }
+        .developer-profile-info h2 {
+            color: #fff; font-size: clamp(22px,2vw,28px);
+            line-height: 1.2; margin-bottom: 8px;
+        }
+        .developer-profile-role {
+            color: #c4b5fd; font-size: 14px; font-weight: 700;
+            line-height: 1.5; margin-bottom: 14px;
+        }
+        .developer-profile-skills {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        }
+        .developer-profile-skills span {
+            padding: 7px 12px; border-radius: 20px;
+            background: rgba(56,189,248,.13); border: 1px solid rgba(56,189,248,.30);
+            color: #bae6fd; font-size: 12px; font-weight: 800;
         }
 
         .phone-glow {
-            position: absolute;
-            width: 330px;
-            height: 330px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #0ea5e9, #7c3aed);
-            filter: blur(90px);
-            opacity: .35;
-            animation: glowPulse 5s ease-in-out infinite alternate;
-            z-index: -1;
+            position: absolute; top: 430px; width: 330px; height: 330px;
+            border-radius: 50%; background: linear-gradient(135deg,#0ea5e9,#7c3aed);
+            filter: blur(90px); opacity: .35;
+            animation: glowPulse 5s ease-in-out infinite alternate; z-index: -1;
         }
-
         .phone-orbit {
-            position: absolute;
-            width: 410px;
-            height: 410px;
-            border: 1px solid rgba(56,189,248,.16);
-            border-radius: 50%;
+            position: absolute; top: 390px; width: 410px; height: 410px;
+            border: 1px solid rgba(56,189,248,.16); border-radius: 50%;
             animation: orbitRotate 25s linear infinite;
         }
-
-        .phone-orbit::before,
-        .phone-orbit::after {
-            content: "";
-            position: absolute;
-            border: 1px solid rgba(167,139,250,.16);
-            border-radius: 50%;
+        .phone-orbit::before,.phone-orbit::after {
+            content: ""; position: absolute; border: 1px solid rgba(167,139,250,.16); border-radius: 50%;
         }
-
-        .phone-orbit::before {
-            inset: 25px;
-        }
-
-        .phone-orbit::after {
-            inset: 55px;
-        }
-
+        .phone-orbit::before { inset: 25px; }
+        .phone-orbit::after { inset: 55px; }
         .phone {
-            position: relative;
-            width: 235px;
-            height: 445px;
-            padding: 9px;
-            border-radius: 37px;
-            background: linear-gradient(145deg, #dbeafe, #64748b 35%, #111827 75%);
-            box-shadow:
-                0 35px 80px rgba(0,0,0,.55),
-                0 0 35px rgba(56,189,248,.25),
-                inset 0 1px 3px rgba(255,255,255,.7);
+            position: relative; z-index: 3; margin-top: 35px;
+            width: 235px; height: 445px; padding: 9px; border-radius: 37px;
+            background: linear-gradient(145deg,#dbeafe,#64748b 35%,#111827 75%);
+            box-shadow: 0 35px 80px rgba(0,0,0,.55),0 0 35px rgba(56,189,248,.25),inset 0 1px 3px rgba(255,255,255,.7);
             animation: phoneFloat 5s ease-in-out infinite;
-            z-index: 3;
         }
-
         .phone::before {
-            content: "";
-            position: absolute;
-            left: -4px;
-            top: 95px;
-            width: 4px;
-            height: 55px;
-            border-radius: 5px 0 0 5px;
-            background: #64748b;
+            content: ""; position: absolute; left: -4px; top: 95px;
+            width: 4px; height: 55px; border-radius: 5px 0 0 5px; background: #64748b;
         }
-
         .phone::after {
-            content: "";
-            position: absolute;
-            right: -4px;
-            top: 115px;
-            width: 4px;
-            height: 75px;
-            border-radius: 0 5px 5px 0;
-            background: #64748b;
+            content: ""; position: absolute; right: -4px; top: 115px;
+            width: 4px; height: 75px; border-radius: 0 5px 5px 0; background: #64748b;
         }
-
         .phone-screen {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            position: relative;
+            width: 100%; height: 100%; overflow: hidden; position: relative;
             border-radius: 29px;
-            background:
-                radial-gradient(circle at 80% 20%, rgba(14,165,233,.25), transparent 35%),
-                linear-gradient(160deg, #0c1d3a, #07152e 65%, #172554);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px 13px;
-        }
 
+            background: radial-gradient(circle at 80% 20%,rgba(14,165,233,.25),transparent 35%),linear-gradient(160deg,#0c1d3a,#07152e 65%,#172554);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 20px 13px;
+        }
         .phone-camera {
-            position: absolute;
-            top: 9px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 72px;
-            height: 19px;
-            border-radius: 20px;
-            background: #020617;
-            z-index: 5;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 10px;
+            position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+            width: 72px; height: 19px; border-radius: 20px; background: #020617;
+            z-index: 5; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px;
         }
-
         .phone-camera::after {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #1e3a8a;
-            box-shadow: 0 0 5px #38bdf8;
+            content: ""; width: 6px; height: 6px; border-radius: 50%;
+            background: #1e3a8a; box-shadow: 0 0 5px #38bdf8;
         }
-
         .phone-logo {
-            width: 68px;
-            height: 68px;
-            border-radius: 20px;
-            display: grid;
-            place-items: center;
-            margin-bottom: 24px;
-            font-size: 32px;
-            font-weight: 900;
-            color: white;
-            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            width: 68px; height: 68px; border-radius: 20px; display: grid;
+            place-items: center; margin-bottom: 24px; font-size: 32px;
+            font-weight: 900; color: white; background: linear-gradient(135deg,#0ea5e9,#6366f1);
             box-shadow: 0 0 30px rgba(56,189,248,.4);
         }
-
-        .phone-screen h2 {
-            font-size: 21px;
-            line-height: 1.2;
-            letter-spacing: -.7px;
-            margin-bottom: 12px;
-        }
-
-        .phone-screen h2 span {
-            display: block;
-            color: #38bdf8;
-        }
-
-        .phone-screen p {
-            font-size: 10px;
-            color: #cbd5e1;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-
+        .phone-screen h2 { font-size: 21px; line-height: 1.2; letter-spacing: -.7px; margin-bottom: 12px; }
+        .phone-screen h2 span { display: block; color: #38bdf8; }
+        .phone-screen p { font-size: 10px; color: #cbd5e1; line-height: 1.6; margin-bottom: 24px; }
         .phone-screen-button {
-            display: inline-block;
-            padding: 9px 16px;
-            border-radius: 20px;
-            background: linear-gradient(135deg, #0ea5e9, #6366f1);
-            color: white;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: .4px;
+            display: inline-block; padding: 9px 16px; border-radius: 20px;
+            background: linear-gradient(135deg,#0ea5e9,#6366f1); color: white;
+            font-size: 10px; font-weight: 800; letter-spacing: .4px;
         }
-
         .phone-screen-footer {
-            position: absolute;
-            bottom: 22px;
-            color: #64748b;
-            font-size: 8px;
-            letter-spacing: 1.5px;
+            position: absolute; bottom: 22px; color: #64748b;
+            font-size: 8px; letter-spacing: 1.5px;
         }
 
-        /* FLOATING TECHNOLOGY LABELS */
-
+        /* FLOATING LABELS */
         .float-card {
-            position: absolute;
-            z-index: 4;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 11px 15px;
-            border-radius: 13px;
-            background: rgba(15,35,65,.9);
-            border: 1px solid rgba(56,189,248,.3);
-            box-shadow: 0 12px 30px rgba(0,0,0,.25);
-            backdrop-filter: blur(12px);
-            color: #e0f2fe;
-            font-size: 12px;
-            font-weight: 700;
-            animation: cardFloat 4s ease-in-out infinite;
+            position: absolute; z-index: 4; display: flex; align-items: center; gap: 9px;
+            padding: 11px 15px; border-radius: 13px; background: rgba(15,35,65,.9);
+            border: 1px solid rgba(56,189,248,.3); box-shadow: 0 12px 30px rgba(0,0,0,.25);
+            backdrop-filter: blur(12px); color: #e0f2fe; font-size: 12px;
+            font-weight: 700; animation: cardFloat 4s ease-in-out infinite;
         }
-
-        .float-card .float-icon {
-            font-size: 19px;
-        }
-
-        .float-web {
-            top: 75px;
-            left: 0;
-            animation-delay: .3s;
-        }
-
-        .float-ai {
-            top: 175px;
-            right: -5px;
-            animation-delay: 1s;
-        }
-
-        .float-code {
-            bottom: 90px;
-            left: 0;
-            animation-delay: 1.7s;
-        }
-
-        .float-digital {
-            bottom: 45px;
-            right: -10px;
-            animation-delay: .7s;
-        }
+        .float-card .float-icon { font-size: 19px; }
+        .float-web { top: 570px; left: 0; animation-delay: .3s; }
+        .float-ai { top: 650px; right: 0; animation-delay: 1s; }
+        .float-code { top: 790px; left: 0; animation-delay: 1.7s; }
+        .float-digital { top: 830px; right: 0; animation-delay: .7s; }
 
         @keyframes phoneFloat {
-            0%, 100% {
-                transform: translateY(0) rotate(-2deg);
-            }
-            50% {
-                transform: translateY(-18px) rotate(2deg);
-            }
+            0%,100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-18px) rotate(2deg); }
         }
-
         @keyframes cardFloat {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-12px);
-            }
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
         }
-
         @keyframes glowPulse {
-            from {
-                opacity: .25;
-                transform: scale(.9);
-            }
-            to {
-                opacity: .48;
-                transform: scale(1.1);
-            }
+            from { opacity: .25; transform: scale(.9); }
+            to { opacity: .48; transform: scale(1.1); }
         }
-
         @keyframes orbitRotate {
-            from {
-                transform: rotate(0deg);
-            }
-            to {
-                transform: rotate(360deg);
-            }
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         /* GENERAL SECTIONS */
-
-        .section {
-            padding: 85px 0;
+        .section { padding: 85px 0; }
+        .section-light { background: #0c1d3a; }
+        .section-heading { text-align: center; max-width: 700px; margin: 0 auto 45px; }
+        .section-heading h2 { font-size: clamp(28px,4vw,40px); margin-bottom: 12px; }
+        .section-heading p { color: #aebed3; }
+        .accent { color: #38bdf8; }
+        .services-grid,.projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+        .service-card,.project-card {
+            padding: 27px; border-radius: 16px; background: #102443;
+            border: 1px solid rgba(148,163,184,.16); transition: .25s ease;
         }
-
-        .section-light {
-            background: #0c1d3a;
-        }
-
-        .section-heading {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 45px;
-        }
-
-        .section-heading h2 {
-            font-size: clamp(28px, 4vw, 40px);
-            margin-bottom: 12px;
-        }
-
-        .section-heading p {
-            color: #aebed3;
-        }
-
-        .accent {
-            color: #38bdf8;
-        }
-
-        .services-grid,
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .service-card,
-        .project-card {
-            padding: 27px;
-            border-radius: 16px;
-            background: #102443;
-            border: 1px solid rgba(148,163,184,.16);
-            transition: .25s ease;
-        }
-
-        .service-card:hover,
-        .project-card:hover {
-            transform: translateY(-6px);
-            border-color: #38bdf8;
-        }
-
+        .service-card:hover,.project-card:hover { transform: translateY(-6px); border-color: #38bdf8; }
         .service-icon {
-            width: 48px;
-            height: 48px;
-            display: grid;
-            place-items: center;
-            background: rgba(56,189,248,.13);
-            color: #7dd3fc;
-            border-radius: 12px;
-            font-size: 23px;
-            margin-bottom: 18px;
+            width: 48px; height: 48px; display: grid; place-items: center;
+            background: rgba(56,189,248,.13); color: #7dd3fc;
+            border-radius: 12px; font-size: 23px; margin-bottom: 18px;
         }
-
-        .service-card h3,
-        .project-card h3 {
-            margin-bottom: 10px;
-            font-size: 19px;
-        }
-
-        .service-card p,
-        .project-card p {
-            color: #aebed3;
-            font-size: 14px;
-        }
+        .service-card h3,.project-card h3 { margin-bottom: 10px; font-size: 19px; }
+        .service-card p,.project-card p { color: #aebed3; font-size: 14px; }
 
         /* ABOUT */
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1.2fr .8fr;
-            gap: 45px;
-            align-items: center;
-        }
-
-        .about-content h2 {
-            font-size: clamp(29px, 4vw, 42px);
-            margin-bottom: 18px;
-        }
-
-        .about-content p {
-            color: #bdcbe0;
-            margin-bottom: 16px;
-        }
-
+        .about-content { display: grid; grid-template-columns: 1.2fr .8fr; gap: 45px; align-items: center; }
+        .about-content h2 { font-size: clamp(29px,4vw,42px); margin-bottom: 18px; }
+        .about-content p { color: #bdcbe0; margin-bottom: 16px; }
         .about-panel {
-            padding: 30px;
-            border-radius: 18px;
-            background: linear-gradient(145deg, #12345a, #172554);
+            padding: 30px; border-radius: 18px;
+            background: linear-gradient(145deg,#12345a,#172554);
             border: 1px solid rgba(56,189,248,.25);
         }
+        .about-panel h3 { color: #7dd3fc; margin-bottom: 14px; }
+        .about-panel li { list-style: none; padding: 9px 0; color: #dbeafe; }
+        .about-panel li::before { content: "✓"; color: #38bdf8; font-weight: bold; margin-right: 10px; }
 
-        .about-panel h3 {
-            color: #7dd3fc;
-            margin-bottom: 14px;
-        }
-
-        .about-panel li {
-            list-style: none;
-            padding: 9px 0;
-            color: #dbeafe;
-        }
-
-        .about-panel li::before {
-            content: "✓";
-            color: #38bdf8;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .project-tag {
-            display: inline-block;
-            margin-top: 17px;
-            color: #7dd3fc;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        /* CONTACT */
-
+        /* PROJECTS AND CONTACT */
+        .project-tag { display: inline-block; margin-top: 17px; color: #7dd3fc; font-size: 13px; font-weight: 700; }
         .contact-box {
-            text-align: center;
-            padding: 55px 25px;
-            border-radius: 20px;
-            background: linear-gradient(120deg, #123b65, #312e81);
+            text-align: center; padding: 55px 25px; border-radius: 20px;
+            background: linear-gradient(120deg,#123b65,#312e81);
             border: 1px solid rgba(125,211,252,.25);
         }
-
-        .contact-box h2 {
-            font-size: clamp(28px, 4vw, 40px);
-            margin-bottom: 12px;
-        }
-
-        .contact-box p {
-            color: #dbeafe;
-            margin-bottom: 25px;
-        }
+        .contact-box h2 { font-size: clamp(28px,4vw,40px); margin-bottom: 12px; }
+        .contact-box p { color: #dbeafe; margin-bottom: 25px; }
 
         /* FOOTER */
-
-        footer {
-            padding: 28px 0;
-            background: #040d1d;
-            border-top: 1px solid rgba(255,255,255,.08);
-        }
-
+        footer { padding: 28px 0; background: #040d1d; border-top: 1px solid rgba(255,255,255,.08); }
         .footer-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 15px;
-            color: #94a3b8;
-            font-size: 13px;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 15px; color: #94a3b8; font-size: 13px;
         }
+        .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
-        .footer-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a:hover {
-            color: #38bdf8;
-        }
-
-        /* TABLET */
-
+        /* RESPONSIVE */
         @media (max-width: 950px) {
-            .hero-layout {
-                grid-template-columns: 1fr 1fr;
-                gap: 20px;
-            }
-
-            .phone-showcase {
-                transform: scale(.9);
-            }
-
-            .float-web,
-            .float-code {
-                left: -15px;
-            }
-
-            .float-ai,
-            .float-digital {
-                right: -15px;
-            }
+            .hero-layout { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .float-web,.float-code { left: -8px; }
+            .float-ai,.float-digital { right: -8px; }
         }
-
         @media (max-width: 850px) {
-            .nav-links {
-                display: none;
-            }
-
-            .services-grid,
-            .projects-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
+            .nav-links { display: none; }
+            .services-grid,.projects-grid { grid-template-columns: repeat(2,1fr); }
+            .about-content { grid-template-columns: 1fr; }
         }
-
-        /* MOBILE */
-
         @media (max-width: 650px) {
-            .hero {
-                padding: 65px 0 55px;
-            }
-
-            .hero-layout {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 10px;
-            }
-
-            .hero-content {
-                margin: auto;
-            }
-
-            .hero h1 {
-                font-size: clamp(36px, 10vw, 48px);
-                letter-spacing: -1.5px;
-            }
-
-            .hero p {
-                font-size: 16px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .phone-showcase {
-                min-height: 480px;
-                transform: scale(.88);
-                margin-top: -5px;
-            }
-
-            .phone-orbit {
-                width: 350px;
-                height: 350px;
-            }
-
-            .float-web {
-                left: 0;
-            }
-
-            .float-ai {
-                right: 0;
-            }
-
-            .float-code {
-                left: 0;
-            }
-
-            .float-digital {
-                right: 0;
-            }
+            .hero { padding: 65px 0 55px; }
+            .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+            .hero-content { margin: auto; }
+            .hero h1 { font-size: clamp(36px,10vw,48px); letter-spacing: -1.5px; }
+            .hero p { font-size: 16px; margin-left: auto; margin-right: auto; }
+            .hero-buttons { justify-content: center; }
+            .phone-showcase { min-height: 900px; margin-top: 5px; }
+            .developer-profile-card { max-width: 440px; padding: 14px; gap: 13px; }
+            .developer-profile-photo { height: clamp(250px,78vw,340px); }
+            .phone-glow { top: 400px; }
+            .phone-orbit { top: 370px; width: 350px; height: 350px; }
+            .phone { margin-top: 20px; }
+            .float-web { top: 535px; left: 0; }
+            .float-ai { top: 610px; right: 0; }
+            .float-code { top: 755px; left: 0; }
+            .float-digital { top: 800px; right: 0; }
         }
-
         @media (max-width: 560px) {
-            .navbar {
-                min-height: 68px;
-            }
-
-            .brand {
-                font-size: 17px;
-            }
-
-            .nav-actions .btn {
-                padding: 9px 11px;
-                font-size: 12px;
-            }
-
-            .services-grid,
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section {
-                padding: 65px 0;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-            }
+            .navbar { min-height: 68px; }
+            .brand { font-size: 17px; }
+            .nav-actions .btn { padding: 9px 11px; font-size: 12px; }
+            .services-grid,.projects-grid { grid-template-columns: 1fr; }
+            .section { padding: 65px 0; }
+            .footer-content { flex-direction: column; text-align: center; }
         }
-
         @media (max-width: 390px) {
-            .phone-showcase {
-                transform: scale(.78);
-                margin: -35px -20px;
-            }
-
-            .float-card {
-                padding: 8px 10px;
-                font-size: 10px;
-            }
+            .developer-profile-card { padding: 11px; border-radius: 20px; }
+            .developer-profile-photo { height: 260px; }
+            .developer-profile-info h2 { font-size: 21px; }
+            .developer-profile-skills span { font-size: 11px; padding: 6px 9px; }
+            .phone-showcase { min-height: 860px; }
+            .float-card { padding: 8px 10px; font-size: 10px; }
         }
-
-        /* ACCESSIBILITY: RESPECT REDUCED MOTION */
-
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
+            *,*::before,*::after {
                 scroll-behavior: auto !important;
                 animation-duration: .01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: .01ms !important;
             }
         }
-
-        /* DEVELOPER PROFILE ABOVE THE SMARTPHONE */
-
-        .phone-showcase {
-            min-height: 650px;
-            flex-direction: column;
-            justify-content: flex-start;
-            gap: 20px;
-            padding-top: 8px;
-        }
-
-        .developer-profile-card {
-            position: relative;
-            z-index: 8;
-            display: flex;
-            align-items: center;
-            gap: 17px;
-            width: 100%;
-            max-width: 370px;
-            padding: 17px;
-            border: 1px solid rgba(56,189,248,.35);
-            border-radius: 22px;
-            background: linear-gradient(
-                135deg,
-                rgba(15,35,65,.97),
-                rgba(30,41,80,.96)
-            );
-            box-shadow: 0 18px 45px rgba(0,0,0,.35),
-                        0 0 25px rgba(56,189,248,.12);
-            backdrop-filter: blur(14px);
-        }
-
-        .developer-profile-photo {
-            width: 100px;
-            height: 100px;
-            flex-shrink: 0;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 50%;
-            border: 3px solid #38bdf8;
-            box-shadow: 0 0 22px rgba(56,189,248,.35);
-        }
-
-        .developer-profile-info {
-            min-width: 0;
-        }
-
-        .developer-profile-label {
-            display: inline-block;
-            color: #7dd3fc;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            margin-bottom: 6px;
-        }
-
-        .developer-profile-info h2 {
-            color: #ffffff;
-            font-size: 19px;
-            line-height: 1.2;
-            margin-bottom: 6px;
-        }
-
-        .developer-profile-role {
-            color: #c4b5fd;
-            font-size: 12px;
-            font-weight: 700;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
-        .developer-profile-skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-
-        .developer-profile-skills span {
-            padding: 4px 8px;
-            border-radius: 20px;
-            background: rgba(56,189,248,.12);
-            border: 1px solid rgba(56,189,248,.2);
-            color: #bae6fd;
-            font-size: 10px;
-            font-weight: 700;
-        }
-
-        .phone-showcase .float-web {
-            top: 310px;
-        }
-
-        .phone-showcase .float-ai {
-            top: 380px;
-        }
-
-        .phone-showcase .float-code {
-            bottom: 80px;
-        }
-
-        .phone-showcase .float-digital {
-            bottom: 40px;
-        }
-
-        @media (max-width: 650px) {
-            .phone-showcase {
-                min-height: 640px;
-                gap: 16px;
-            }
-
-            .developer-profile-card {
-                max-width: 360px;
-                padding: 14px;
-                gap: 12px;
-            }
-
-            .developer-profile-photo {
-                width: 82px;
-                height: 82px;
-            }
-
-            .developer-profile-info h2 {
-                font-size: 17px;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .developer-profile-card {
-                padding: 11px;
-                gap: 9px;
-            }
-
-            .developer-profile-photo {
-                width: 70px;
-                height: 70px;
-            }
-
-            .developer-profile-info h2 {
-                font-size: 15px;
-            }
-        }
-
-
-        
-        /* LARGE DEVELOPER PROFILE CARD */
-
-        .developer-profile-card {
-            position: relative;
-            z-index: 8;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 16px;
-            width: 100%;
-            max-width: 460px;
-            box-sizing: border-box;
-            padding: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(56,189,248,.45);
-            border-radius: 26px;
-            background:
-                radial-gradient(circle at 10% 5%, rgba(14,165,233,.25), transparent 38%),
-                radial-gradient(circle at 95% 90%, rgba(124,58,237,.25), transparent 40%),
-                linear-gradient(145deg, #0f2341, #172554 55%, #111827);
-            box-shadow:
-                0 25px 60px rgba(0,0,0,.42),
-                0 0 35px rgba(56,189,248,.16),
-                inset 0 1px 0 rgba(255,255,255,.10);
-            backdrop-filter: blur(16px);
-        }
-
-        .developer-profile-photo {
-            display: block;
-            width: 100%;
-            height: clamp(260px, 34vw, 390px);
-            max-height: 390px;
-            flex-shrink: 0;
-            box-sizing: border-box;
-            object-fit: contain;
-            object-position: center;
-            border: 2px solid rgba(125,211,252,.65);
-            border-radius: 18px;
-            background:
-                radial-gradient(circle at center, rgba(56,189,248,.18), transparent 65%),
-                linear-gradient(145deg, #172554, #0f172a);
-            box-shadow: 0 12px 32px rgba(0,0,0,.30);
-        }
-
-        .developer-profile-info {
-            min-width: 0;
-            text-align: center;
-            padding: 4px 5px 8px;
-        }
-
-        .developer-profile-label {
-            display: inline-block;
-            color: #7dd3fc;
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            margin-bottom: 9px;
-        }
-
-        .developer-profile-info h2 {
-            color: #ffffff;
-            font-size: clamp(22px, 2vw, 28px);
-            line-height: 1.2;
-            margin-bottom: 8px;
-        }
-
-        .developer-profile-role {
-            color: #c4b5fd;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1.5;
-            margin-bottom: 14px;
-        }
-
-        .developer-profile-skills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .developer-profile-skills span {
-            padding: 7px 12px;
-            border-radius: 20px;
-            background: rgba(56,189,248,.13);
-            border: 1px solid rgba(56,189,248,.30);
-            color: #bae6fd;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        @media (max-width: 650px) {
-            .developer-profile-card {
-                max-width: 440px;
-                padding: 14px;
-                gap: 13px;
-            }
-
-            .developer-profile-photo {
-                height: clamp(250px, 78vw, 340px);
-            }
-        }
-
-        @media (max-width: 390px) {
-            .developer-profile-card {
-                padding: 11px;
-                border-radius: 20px;
-            }
-
-            .developer-profile-photo {
-                height: 260px;
-            }
-
-            .developer-profile-info h2 {
-                font-size: 21px;
-            }
-
-            .developer-profile-skills span {
-                font-size: 11px;
-                padding: 6px 9px;
-            }
-        }
-
-    </style>
-
-
-        .developer-photo-trigger {
-            display: block;
-            flex-shrink: 0;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            cursor: zoom-in;
-            border-radius: 50%;
-        }
-
-        .developer-photo-trigger:focus-visible {
-            outline: 3px solid #7dd3fc;
-            outline-offset: 5px;
-        }
-
-        .developer-profile-photo {
-            transition: transform .25s ease, box-shadow .25s ease;
-        }
-
-        .developer-photo-trigger:hover .developer-profile-photo {
-            transform: scale(1.06);
-            box-shadow: 0 0 28px rgba(56,189,248,.55);
-        }
-
-        /* FULL-SCREEN PHOTO LIGHTBOX */
-
-        .developer-photo-lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            width: 100%;
-            height: 100%;
-            max-width: none;
-            max-height: none;
-            margin: 0;
-            padding: 55px 20px 25px;
-            border: 0;
-            background: rgba(2, 8, 23, .96);
-            color: white;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .developer-photo-lightbox[open] {
-            display: flex;
-        }
-
-        .developer-photo-lightbox::backdrop {
-            background: rgba(2, 8, 23, .96);
-        }
-
-        .developer-photo-lightbox img {
-            display: block;
-            max-width: min(95vw, 1100px);
-            max-height: 88vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 12px;
-            box-shadow: 0 20px 80px rgba(0,0,0,.6);
-        }
-
-        .developer-photo-lightbox-close {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            width: 44px;
-            height: 44px;
-            border: 1px solid rgba(255,255,255,.3);
-            border-radius: 50%;
-            background: rgba(255,255,255,.12);
-            color: white;
-            font-size: 28px;
-            line-height: 1;
-            cursor: pointer;
-        }
-
-        .developer-photo-lightbox-close:hover {
-            background: #0ea5e9;
-        }
-
-        @media (max-width: 600px) {
-            .developer-photo-lightbox {
-                padding: 55px 10px 15px;
-            }
-
-            .developer-photo-lightbox img {
-                max-width: 96vw;
-                max-height: 85vh;
-            }
-        }
-
     </style>
 </head>
 
 <body>
-
 <header>
     <div class="container navbar">
-        <a href="{{ url_for('home') }}" class="brand">
-            Pacifique <span>Digital</span>
-        </a>
-
+        <a href="{{ url_for('home') }}" class="brand">Pacifique <span>Digital</span></a>
         <nav class="nav-links">
             <a href="#home">Home</a>
             <a href="#services">Services</a>
@@ -1196,7 +372,6 @@
             <a href="{{ url_for('about') }}">About</a>
             <a href="{{ url_for('contact') }}">Contact</a>
         </nav>
-
         <div class="nav-actions">
             <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
             <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
@@ -1205,298 +380,137 @@
 </header>
 
 <main>
-
-    <!-- HERO SECTION WITH ANIMATED PHONE -->
-
     <section class="hero" id="home">
         <div class="container hero-layout">
-
             <div class="hero-content">
-
-                <span class="eyebrow">
-                    DIGITAL INNOVATION · SOFTWARE · TECHNOLOGY
-                </span>
-
-                <h1>
-    Web Design, Software Development
-    and <span>AI Solutions in Rwanda.</span>
-</h1>
-
-                <p>
-                    We help businesses and individuals grow through modern
-                    websites, powerful software systems and innovative
-                    technology solutions.
-                </p>
-
+                <span class="eyebrow">DIGITAL INNOVATION · SOFTWARE · TECHNOLOGY</span>
+                <h1>Web Design, Software Development and <span>AI Solutions in Rwanda.</span></h1>
+                <p>We help businesses and individuals grow through modern websites, powerful software systems and innovative technology solutions.</p>
                 <div class="hero-buttons">
-                    <a href="#services" class="btn btn-primary">
-                        Explore Our Services
-                    </a>
-
-                    <a href="{{ url_for('contact') }}" class="btn btn-outline">
-                        Work With Us
-                    </a>
+                    <a href="#services" class="btn btn-primary">Explore Our Services</a>
+                    <a href="{{ url_for('contact') }}" class="btn btn-outline">Work With Us</a>
                 </div>
-
             </div>
 
-
-
-
-            <div class="phone-showcase" aria-label="Pacifique Digital Services animated smartphone illustration">
-
-            <!-- DEVELOPER PROFILE -->
-            <div class="developer-profile-card">
-                <img
-                    src="{{ url_for('static', filename='images/developer-pacifique.png') }}"
-                    alt="Pacifique MUNEZERO, Software Developer"
-                    class="developer-profile-photo"
-                    decoding="async"
-                >
-
-                <div class="developer-profile-info">
-                    <span class="developer-profile-label">
-                        MEET THE DEVELOPER
-                    </span>
-
-                    <h2>Pacifique MUNEZERO</h2>
-
-                    <p class="developer-profile-role">
-                        Software Developer &amp; AI Solutions Builder
-                    </p>
-
-                    <div class="developer-profile-skills">
-                        <span>Python</span>
-                        <span>Flask</span>
-                        <span>JavaScript</span>
-                        <span>AI Solutions</span>
+            <div class="phone-showcase" aria-label="Pacifique Digital Services developer profile and animated smartphone">
+                <div class="developer-profile-card">
+                    <img
+                        src="{{ url_for('static', filename='images/developer-pacifique.png') }}"
+                        alt="Pacifique MUNEZERO, Software Developer"
+                        class="developer-profile-photo"
+                        decoding="async"
+                    >
+                    <div class="developer-profile-info">
+                        <span class="developer-profile-label">MEET THE DEVELOPER</span>
+                        <h2>Pacifique MUNEZERO</h2>
+                        <p class="developer-profile-role">Software Developer &amp; AI Solutions Builder</p>
+                        <div class="developer-profile-skills">
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>JavaScript</span>
+                            <span>AI Solutions</span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
                 <div class="phone-glow"></div>
                 <div class="phone-orbit"></div>
-
-                <div class="float-card float-web">
-                    <span class="float-icon">🌐</span>
-                    <span>Web Development</span>
-                </div>
-
-                <div class="float-card float-ai">
-                    <span class="float-icon">🤖</span>
-                    <span>AI Solutions</span>
-                </div>
-
-                <div class="float-card float-code">
-                    <span class="float-icon">💻</span>
-                    <span>Software</span>
-                </div>
-
-                <div class="float-card float-digital">
-                    <span class="float-icon">🚀</span>
-                    <span>Digital Innovation</span>
-                </div>
+                <div class="float-card float-web"><span class="float-icon">🌐</span><span>Web Development</span></div>
+                <div class="float-card float-ai"><span class="float-icon">🤖</span><span>AI Solutions</span></div>
+                <div class="float-card float-code"><span class="float-icon">💻</span><span>Software</span></div>
+                <div class="float-card float-digital"><span class="float-icon">🚀</span><span>Digital Innovation</span></div>
 
                 <div class="phone">
-
                     <div class="phone-screen">
-
                         <div class="phone-camera"></div>
-
                         <div class="phone-logo">P</div>
-
-                        <h2>
-                            Pacifique
-                            <span>Digital Services</span>
-                        </h2>
-
-                        <p>
-                            Building digital solutions for a smarter,
-                            connected and innovative future.
-                        </p>
-
-                        <a href="#services" class="phone-screen-button">
-                            EXPLORE MORE
-                        </a>
-
-                        <div class="phone-screen-footer">
-                            INNOVATION · TECHNOLOGY
-                        </div>
-
+                        <h2>Pacifique <span>Digital Services</span></h2>
+                        <p>Building digital solutions for a smarter, connected and innovative future.</p>
+                        <a href="#services" class="phone-screen-button">EXPLORE MORE</a>
+                        <div class="phone-screen-footer">INNOVATION · TECHNOLOGY</div>
                     </div>
-
                 </div>
-
             </div>
-
         </div>
     </section>
-
-    <!-- SERVICES -->
 
     <section class="section section-light" id="services">
         <div class="container">
-
             <div class="section-heading">
                 <h2>Our <span class="accent">Services</span></h2>
-
-                <p>
-                    Practical technology solutions designed to help you
-                    work smarter, serve customers better and grow your business.
-                </p>
+                <p>Practical technology solutions designed to help you work smarter, serve customers better and grow your business.</p>
             </div>
-
             <div class="services-grid">
-
                 <article class="service-card">
                     <div class="service-icon">🌐</div>
-                    <h3>Website Design & Development</h3>
-                    <p>
-                        Modern, responsive websites that help businesses
-                        build their online presence and reach more customers.
-                    </p>
+                    <h3>Website Design &amp; Development</h3>
+                    <p>Modern, responsive websites that help businesses build their online presence and reach more customers.</p>
                 </article>
-
                 <article class="service-card">
                     <div class="service-icon">💻</div>
                     <h3>Software Development</h3>
-                    <p>
-                        Custom software applications designed around your
-                        business needs and daily operations.
-                    </p>
+                    <p>Custom software applications designed around your business needs and daily operations.</p>
                 </article>
-
                 <article class="service-card">
                     <div class="service-icon">🤖</div>
                     <h3>AI Solutions</h3>
-                    <p>
-                        Intelligent digital tools that help automate tasks,
-                        improve support and make work more efficient.
-                    </p>
+                    <p>Intelligent digital tools that help automate tasks, improve support and make work more efficient.</p>
                 </article>
-
                 <article class="service-card">
                     <div class="service-icon">📦</div>
                     <h3>Business Management Systems</h3>
-                    <p>
-                        Digital systems for managing stock, sales, customers,
-                        services and business activities.
-                    </p>
+                    <p>Digital systems for managing stock, sales, customers, services and business activities.</p>
                 </article>
-
                 <article class="service-card">
                     <div class="service-icon">📱</div>
                     <h3>Digital Solutions</h3>
-                    <p>
-                        Technology solutions that help individuals and
-                        organizations solve real-world problems.
-                    </p>
+                    <p>Technology solutions that help individuals and organizations solve real-world problems.</p>
                 </article>
-
                 <article class="service-card">
                     <div class="service-icon">🛠️</div>
-                    <h3>IT Support & Consulting</h3>
-                    <p>
-                        Guidance and technical support to help you choose,
-                        use and improve your digital tools.
-                    </p>
+                    <h3>IT Support &amp; Consulting</h3>
+                    <p>Guidance and technical support to help you choose, use and improve your digital tools.</p>
                 </article>
-
             </div>
         </div>
     </section>
-
-    <!-- PROJECTS -->
 
     <section class="section" id="projects">
         <div class="container">
-
             <div class="section-heading">
                 <h2>Our <span class="accent">Projects</span></h2>
-
-                <p>
-                    We turn ideas into practical digital products and
-                    technology experiences.
-                </p>
+                <p>We turn ideas into practical digital products and technology experiences.</p>
             </div>
-
             <div class="projects-grid">
-
                 <article class="project-card">
                     <h3>StockManager</h3>
-                    <p>
-                        A business management platform designed to help
-                        businesses manage products, stock movements, sales,
-                        cash and reports.
-                    </p>
-
-                    <a class="project-tag"
-                       href="https://stock-management-web-1s8j.onrender.com"
-                       target="_blank" rel="noopener noreferrer">
-                        Explore Project →
-                    </a>
+                    <p>A business management platform designed to help businesses manage products, stock movements, sales, cash and reports.</p>
+                    <a class="project-tag" href="https://stock-management-web-1s8j.onrender.com" target="_blank" rel="noopener noreferrer">Explore Project →</a>
                 </article>
-
                 <article class="project-card">
                     <h3>KoraCash</h3>
-                    <p>
-                        A digital platform project focused on providing
-                        online financial service experiences.
-                    </p>
-
-                    <a class="project-tag"
-                       href="https://koracash.onrender.com"
-                       target="_blank" rel="noopener noreferrer">
-                        Explore Project →
-                    </a>
+                    <p>A digital platform project focused on providing online financial service experiences.</p>
+                    <a class="project-tag" href="https://koracash.onrender.com" target="_blank" rel="noopener noreferrer">Explore Project →</a>
                 </article>
-
                 <article class="project-card">
                     <h3>Pacifique Digital Services</h3>
-                    <p>
-                        Our digital services platform, connecting customers
-                        with technology services and job opportunities.
-                    </p>
-
-                    <a class="project-tag" href="{{ url_for('register') }}">
-                        Get Started →
-                    </a>
+                    <p>Our digital services platform, connecting customers with technology services and job opportunities.</p>
+                    <a class="project-tag" href="{{ url_for('register') }}">Get Started →</a>
                 </article>
-
             </div>
         </div>
     </section>
 
-    <!-- ABOUT -->
-
     <section class="section section-light" id="about">
         <div class="container about-content">
-
             <div>
-                <h2>
-                    Technology That Works for
-                    <span class="accent">You.</span>
-                </h2>
-
-                <p>
-                    Pacifique Digital Services is focused on building useful,
-                    accessible and modern digital solutions.
-                </p>
-
-                <p>
-                    Our goal is to help businesses, entrepreneurs and
-                    individuals use technology to solve problems, improve
-                    productivity and discover new opportunities.
-                </p>
-
-                <a href="{{ url_for('about') }}" class="btn btn-primary">
-                    Learn More About Us
-                </a>
+                <h2>Technology That Works for <span class="accent">You.</span></h2>
+                <p>Pacifique Digital Services is focused on building useful, accessible and modern digital solutions.</p>
+                <p>Our goal is to help businesses, entrepreneurs and individuals use technology to solve problems, improve productivity and discover new opportunities.</p>
+                <a href="{{ url_for('about') }}" class="btn btn-primary">Learn More About Us</a>
             </div>
-
             <div class="about-panel">
                 <h3>Why Choose Us?</h3>
-
                 <ul>
                     <li>Solutions designed around your needs</li>
                     <li>Modern and responsive technology</li>
@@ -1505,63 +519,34 @@
                     <li>Commitment to digital innovation</li>
                 </ul>
             </div>
-
         </div>
     </section>
-
-    <!-- CONTACT -->
 
     <section class="section" id="contact">
         <div class="container">
-
             <div class="contact-box">
-
                 <h2>Have a Project in Mind?</h2>
-
-                <p>
-                    Let's discuss how technology can help you achieve
-                    your goals.
-                </p>
-
-                <a href="{{ url_for('contact') }}" class="btn btn-primary">
-                    Contact Us
-                </a>
-
-                <a href="https://wa.me/250798386664"
-                   class="btn btn-outline"
-                   target="_blank" rel="noopener noreferrer">
-                    Chat on WhatsApp
-                </a>
-
+                <p>Let's discuss how technology can help you achieve your goals.</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Contact Us</a>
+                <a href="https://wa.me/250798386664" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
             </div>
         </div>
     </section>
-
 </main>
-
-<!-- FOOTER -->
 
 <footer>
     <div class="container footer-content">
-
-        <p>
-            © Pacifique Digital Services. All rights reserved.
-        </p>
-
+        <p>© Pacifique Digital Services. All rights reserved.</p>
         <div class="footer-links">
             <a href="{{ url_for('about') }}">About</a>
             <a href="{{ url_for('contact') }}">Contact</a>
             <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
             <a href="{{ url_for('login') }}">Login</a>
         </div>
-
     </div>
 </footer>
+
 <!-- PACIFIQUE DIGITAL SERVICES AI ASSISTANT -->
 <script src="https://cdn.jotfor.ms/agent/embedjs/019f79d17918700086493b0f4abd1717a658/embed.js"></script>
-
-
-
-
 </body>
 </html>
